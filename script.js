@@ -15,7 +15,13 @@ const resultado = document.querySelector("#resultado");
 botao.addEventListener("click", function (){
     const diaria = Number(campoDiaria.value);
     const noites = Number(campoNoites.value);
+    if (diaria<=0 || noites<=0){
+        resultado.textContent="Preencha a diária de noites.";
+        return;
+    }
     const total = calcularTotal(diaria, noites);
     resultado.textContent = `Total: R$ ${total}`;
-})
-total.toLocaleString("pt-BR", {style:"currency", currency:"BRL"})
+    total.toLocaleString("pt-BR", {style:"currency", currency:"BRL"})
+});
+
+
