@@ -18,3 +18,4 @@ botao.addEventListener("click", function (){
     const total = calcularTotal(diaria, noites);
     resultado.textContent = `Total: R$ ${total}`;
 })
+total.toLocaleString("pt-BR", {style:"currency", currency:"BRL"})
