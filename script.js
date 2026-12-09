@@ -4,11 +4,7 @@ function calcularTotal(diaria, noites) {
         return 0.9 *diaria * noites}
     else{ return diaria*noites}
     }
-const botao = document.querySelector("#calcular")
-botao.addEventListener("click", function () {
-    console.log("Clicou!");
-});
-
+const botao = document.querySelector("#calcular");
 const campoDiaria = document.querySelector("#diaria");
 const campoNoites = document.querySelector("#noites");
 const resultado = document.querySelector("#resultado");
@@ -16,12 +12,12 @@ botao.addEventListener("click", function (){
     const diaria = Number(campoDiaria.value);
     const noites = Number(campoNoites.value);
     if (diaria<=0 || noites<=0){
-        resultado.textContent="Preencha a diária de noites.";
+        resultado.textContent="Preencha a diária e as noites.";
         return;
     }
     const total = calcularTotal(diaria, noites);
-    resultado.textContent = `Total: R$ ${total}`;
-    total.toLocaleString("pt-BR", {style:"currency", currency:"BRL"})
+    const totalFormatado = total.toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+    resultado.textContent = `Total: ${totalFormatado}`;
 });
 
 
